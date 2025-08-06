@@ -75,7 +75,7 @@ const OfferSuccess = () => {
 
         {/* Home button */}
         <button
-          onClick={() => navigate('/home')}
+          onClick={() => navigate('/')}
           className="w-full bg-[#8039DD] text-white py-3 px-6 rounded-lg text-center font-medium text-lg hover:bg-[#6a2bbb] transition-colors"
         >
           Home

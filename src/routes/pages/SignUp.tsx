@@ -113,7 +113,7 @@ const SignUpForm = ({ email, username }: IParamsState) => {
       localStorage.setItem('username', username);
 
       closeLoginPromptModal();
-      router.push('/home');
+              router.push('/');
     } catch (error: unknown) {
       let errorMessage = 'Failed to sign up.';
       if (isAxiosError(error)) {

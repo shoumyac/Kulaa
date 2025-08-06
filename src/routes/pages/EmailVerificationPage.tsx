@@ -45,7 +45,7 @@ function EmailVerificationPage() {
 
   useEffect(() => {
     if (user?.token) {
-      router.push('/home');
+              router.push('/');
     }
   }, [user, router]);
 

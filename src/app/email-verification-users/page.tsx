@@ -112,7 +112,7 @@ const SignUpForm = ({ email, username }: { email: string; username: string }) =>
       localStorage.setItem('token', token);
       localStorage.setItem('username', username);
       closeLoginPromptModal();
-      router.push('/home');
+              router.push('/');
     } catch (error: unknown) {
       let errorMessage = 'Failed to create account.';
       if (isAxiosError(error)) {

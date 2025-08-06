@@ -48,7 +48,7 @@ export default function Login({ isPopup }: ILoginProps) {
     if (!user) return;
 
     if (user.token) {
-      router.push('/home');
+      router.push('/');
       return;
     }
 
@@ -83,7 +83,7 @@ export default function Login({ isPopup }: ILoginProps) {
       localStorage.setItem('token', token);
       localStorage.setItem('username', username);
       closeLoginPromptModal();
-      router.push('/home');
+      router.push('/');
     } catch (error: unknown) {
       let errorMessage = 'User or password is incorrect.';
       if (isAxiosError(error)) {

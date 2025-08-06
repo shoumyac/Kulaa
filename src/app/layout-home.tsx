@@ -1,29 +1,23 @@
 'use client';
 
 import { ReactNode, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import SocialSidebar from '@/components/SocialHome/SocialSidebar';
 import HeaderFloating from '@/components/HeaderFloating/HeaderFloating';
 import LoginPromptModal from '@/components/SocialHome/LoginPromptModal';
 import useModalsStore from '@/stores/use-modals.store';
 import useAuthStore from '@/stores/use-auth-store';
-import Footer from '@/components/footer/Footer';
 
-interface AppLayoutProps {
+interface HomeLayoutProps {
   children: ReactNode;
 }
 
-export default function AppLayout({ children }: AppLayoutProps) {
-  const pathname = usePathname();
+export default function HomeLayout({ children }: HomeLayoutProps) {
   const { isAuthUser } = useAuthStore();
   const { isLoginPromptModalOpen, closeLoginPromptModal } = useModalsStore();
   const [isPostModalOpen, setPostModalOpen] = useState(false);
 
   const openPostModal = () => setPostModalOpen(true);
   const closePostModal = () => setPostModalOpen(false);
-  
-  // Don't show footer on home page
-  const isHomePage = pathname === '/home';
 
   return (
     <div className="w-full h-screen flex">
@@ -40,13 +34,6 @@ export default function AppLayout({ children }: AppLayoutProps) {
         <main className="py-8 px-4">
           {children}
         </main>
-        
-        {/* Footer - only show on non-home pages */}
-        {!isHomePage && (
-          <div className="px-4 pb-8">
-            <Footer />
-          </div>
-        )}
       </div>
 
       {/* Login Prompt Modal */}

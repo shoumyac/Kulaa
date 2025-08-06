@@ -1,5 +1,12 @@
-import { redirect } from 'next/navigation';
+'use client';
 
-export default function RootPage() {
-  redirect('/home');
+import SocialPostList from '@/components/SocialHome/SocialPostList';
+import HomeLayout from './layout-home';
+
+export default function HomePage() {
+  return (
+    <HomeLayout>
+      <SocialPostList />
+    </HomeLayout>
+  );
 }

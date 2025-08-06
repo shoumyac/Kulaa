@@ -73,7 +73,7 @@ function SocialSidebar({ openPostModal }: { openPostModal: () => void }) {
       >
         {/* Logo */}
         <header className="flex justify-center items-center py-6">
-          <Link href="/home">
+          <Link href="/">
             <img
               className="h-12 mx-auto cursor-pointer"
               src="/kulaa-logo.png"
@@ -86,19 +86,19 @@ function SocialSidebar({ openPostModal }: { openPostModal: () => void }) {
         <nav className="flex-grow pl-8 space-y-4 font-manrope">
           <ul className="space-y-3">
             <Link
-              href="/home"
+              href="/"
               className={`ml-1 flex items-center space-x-2 hover:bg-gray-100 p-1 cursor-pointer text-gray-700 hover:text-purple-600 ${
-                path === '/home' ? 'border-r-2 border-purple-600' : ''
+                path === '/' ? 'border-r-2 border-purple-600' : ''
               }`}
             >
               <div className="flex items-center space-x-2 w-[30%]">
                 <IconHome
-                  color={path === '/home' ? '#8039DD' : '#4C535F'}
+                  color={path === '/' ? '#8039DD' : '#4C535F'}
                   size={15}
                 />
                 <p
                   className={`pl-1 text-right w-[60%] ${
-                    path === '/home' ? 'font-bold text-purple-600' : ''
+                    path === '/' ? 'font-bold text-purple-600' : ''
                   }`}
                 >
                   Home
